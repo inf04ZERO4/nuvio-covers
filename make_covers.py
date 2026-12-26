@@ -19,7 +19,6 @@ COVERS = [
     ("hot-worldwide", "Hot Worldwide", HEAVY, "movie", "hot-worldwide"),
     ("sci-fi", "Sci-Fi", HEAVY, "movie", "top-scifi-movies"),
 ]
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
 def fetch(url):
@@ -28,13 +27,25 @@ def fetch(url):
         return r.read()
 
 
+# Poppins, a clean modern font from Google Fonts
+FONT_URL = "https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-SemiBold.ttf"
+_font = None
+
+
+def title_font(size):
+    global _font
+    if _font is None:
+        _font = fetch(FONT_URL)
+    return ImageFont.truetype(io.BytesIO(_font), size)
+
+
 def draw(image, label):
     im = ImageOps.fit(image.convert("RGB"), (1280, 720))
     shade = Image.new("L", (1, 720))
     for y in range(720):
         shade.putpixel((0, y), int(230 * max(0, (y - 320) / 400)))
     im.paste((0, 0, 0), (0, 0), shade.resize((1280, 720)))
-    ImageDraw.Draw(im).text((60, 600), label, font=ImageFont.truetype(FONT, 76), fill="white")
+    ImageDraw.Draw(im).text((60, 660), label, font=title_font(76), fill="white", anchor="ls")
     return im
 
 
