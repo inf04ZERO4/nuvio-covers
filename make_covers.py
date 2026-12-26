@@ -1,5 +1,5 @@
 """Rebuild folder covers from the current first title in each public catalog."""
-import io, json, urllib.request
+import io, json, os, urllib.request
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 BASE = "https://afternoon-heavy.pages.dev"
@@ -27,6 +27,7 @@ def draw(image, label):
 
 
 def main():
+    os.makedirs("covers", exist_ok=True)
     for name, (label, kind, catalog) in COVERS.items():
         metas = json.loads(fetch(f"{BASE}/catalog/{kind}/{catalog}.json"))["metas"]
         for meta in metas[:5]:
