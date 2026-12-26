@@ -2,11 +2,23 @@
 import io, json, os, urllib.request
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-BASE = "https://afternoon-heavy.pages.dev"
-# file name: (label, type, catalog id)
-COVERS = {
-    "trending-movies": ("Trending Movies", "movie", "trending-movies-india"),
-}
+HEAVY = "https://afternoon-heavy.pages.dev"
+ACCESS = "https://varad25.github.io/bollywood-ott"
+# file name, label, add-on, type, catalog id
+COVERS = [
+    ("trending-movies", "Trending Movies", HEAVY, "movie", "trending-movies-india"),
+    ("trending-shows", "Trending Shows", HEAVY, "series", "trending-series-india"),
+    ("top-10-movies", "Top 10 Movies", HEAVY, "movie", "top10_india"),
+    ("top-10-shows", "Top 10 Shows", HEAVY, "series", "top10_india_series"),
+    ("new-on-ott", "New on OTT", ACCESS, "movie", "ab-new-movie"),
+    ("new-movies", "New Movies", HEAVY, "movie", "recent-indian-movies"),
+    ("new-shows", "New Shows", HEAVY, "series", "recent-indian-webseries"),
+    ("top-rated-movies", "Top Rated Movies", HEAVY, "movie", "top-rated-indian-movies"),
+    ("top-rated-shows", "Top Rated Shows", HEAVY, "series", "top-rated-indian-webseries"),
+    ("feel-good-shows", "Feel Good Shows", HEAVY, "series", "feel_good_indian_series"),
+    ("hot-worldwide", "Hot Worldwide", HEAVY, "movie", "hot-worldwide"),
+    ("sci-fi", "Sci-Fi", HEAVY, "movie", "top-scifi-movies"),
+]
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
@@ -28,18 +40,29 @@ def draw(image, label):
 
 def main():
     os.makedirs("covers", exist_ok=True)
-    for name, (label, kind, catalog) in COVERS.items():
-        metas = json.loads(fetch(f"{BASE}/catalog/{kind}/{catalog}.json"))["metas"]
-        for meta in metas[:5]:
+    used, failed = set(), []
+    for name, label, base, kind, catalog in COVERS:
+        try:
+            metas = json.loads(fetch(f"{base}/catalog/{kind}/{catalog}.json"))["metas"]
+        except Exception as e:
+            print("catalog failed", name, e)
+            failed.append(name)
+            continue
+        # prefer a picture no other folder is already using
+        picks = sorted(metas[:15], key=lambda m: m.get("background") in used)
+        for meta in picks:
             try:
                 art = Image.open(io.BytesIO(fetch(meta["background"])))
                 draw(art, label).save(f"covers/{name}.jpg", quality=88)
+                used.add(meta["background"])
                 print(name, "->", meta.get("name"))
                 break
             except Exception as e:
                 print("skip", meta.get("name"), e)
         else:
-            raise SystemExit(f"no usable picture for {name}")
+            failed.append(name)
+    if len(failed) == len(COVERS):
+        raise SystemExit("no covers could be made")
 
 
 if __name__ == "__main__":
