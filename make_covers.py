@@ -27,8 +27,8 @@ def fetch(url):
         return r.read()
 
 
-# Poppins, a clean modern font from Google Fonts
-FONT_URL = "https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-SemiBold.ttf"
+# Bebas Neue, tall streaming-style capitals from Google Fonts
+FONT_URL = "https://github.com/google/fonts/raw/main/ofl/bebasneue/BebasNeue-Regular.ttf"
 _font = None
 
 
@@ -45,7 +45,7 @@ def draw(image, label):
     for y in range(720):
         shade.putpixel((0, y), int(230 * max(0, (y - 320) / 400)))
     im.paste((0, 0, 0), (0, 0), shade.resize((1280, 720)))
-    ImageDraw.Draw(im).text((60, 660), label, font=title_font(76), fill="white", anchor="ls")
+    ImageDraw.Draw(im).text((60, 660), label.upper(), font=title_font(120), fill="white", anchor="ls")
     return im
 
 
