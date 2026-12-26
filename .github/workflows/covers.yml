@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: python make_covers.py
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       - name: Save new pictures
         run: |
           git config user.name "cover-bot"
