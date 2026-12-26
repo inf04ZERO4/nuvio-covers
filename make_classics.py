@@ -1,7 +1,11 @@
 """One-off: collage covers for the two classic cartoon folders."""
 import io, json, os, urllib.parse
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from make_covers import fetch, FONT
+from make_covers import fetch
+
+# Luckiest Guy, a rounded cartoon lettering font from Google Fonts
+FONT_URL = "https://github.com/google/fonts/raw/main/apache/luckiestguy/LuckiestGuy-Regular.ttf"
+FONT_DATA = fetch(FONT_URL)
 
 SETS = {
     "classics-greats": ("All-Time Greats", ["ThunderCats 1985", "SilverHawks 1986", "He-Man and the Masters of the Universe 1983"]),
@@ -30,5 +34,10 @@ for name, (label, shows) in SETS.items():
         shade.putpixel((0, y), int(240 * max(0, min(1, (y - 380) / 260))))
     canvas.paste((0, 0, 0), (0, 0), shade.resize((1280, 720)))
     d = ImageDraw.Draw(canvas)
-    d.text((640, 640), label, font=ImageFont.truetype(FONT, 68), fill="#ffd21f", anchor="mm", stroke_width=3, stroke_fill="black")
-    canvas.save(f"static/{name}.jpg", quality=90)
+    size = 96
+    while ImageFont.truetype(io.BytesIO(FONT_DATA), size).getlength(label) > 1160:
+        size -= 2
+    font = ImageFont.truetype(io.BytesIO(FONT_DATA), size)
+    d.text((646, 646), label, font=font, fill="black", anchor="mm", stroke_width=8, stroke_fill="black")
+    d.text((640, 638), label, font=font, fill="#ffd21f", anchor="mm", stroke_width=6, stroke_fill="#2b1600")
+    canvas.save(f"static/{name}-v2.jpg", quality=90)
