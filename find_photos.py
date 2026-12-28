@@ -3,14 +3,14 @@ import io, json, os, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw, ImageOps
 
 SPORTS = {
-    "football": "association football match players ball",
-    "american": "american football game players tackle",
-    "motor": "formula one racing car track",
-    "baseball": "baseball batter swing game",
-    "rugby": "rugby union match tackle",
-    "basketball": "basketball game dunk players",
-    "tennis": "tennis player serve match",
-    "hockey": "ice hockey game players puck",
+    "football": "football match soccer",
+    "american": "american football game",
+    "motor": "formula racing",
+    "baseball": "baseball batter",
+    "rugby": "rugby tackle",
+    "basketball": "basketball game",
+    "tennis": "tennis serve",
+    "hockey": "ice hockey game",
 }
 UA = {"User-Agent": "nuvio-covers/1.0 (https://github.com/inf04ZERO4/nuvio-covers)"}
 
@@ -30,8 +30,8 @@ sheet = Image.new("RGB", (6 * 320, len(SPORTS) * 180), (20, 20, 20))
 found = {}
 for row, (key, words) in enumerate(SPORTS.items()):
     q = urllib.parse.urlencode({
-        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 50,
-        "gsrsearch": words + " filetype:bitmap filew:>1900",
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 50, "gsrsort": "relevance",
+        "gsrsearch": words + " filetype:bitmap filew:>1600",
         "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280,
     })
     pages = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q)).get("query", {}).get("pages", {})
@@ -42,7 +42,7 @@ for row, (key, words) in enumerate(SPORTS.items()):
         year = i["extmetadata"].get("DateTimeOriginal", {}).get("value", "")[:4]
         if not (lic.startswith(("CC0", "Public domain", "CC BY"))) or i["width"] < i["height"] * 1.35:
             continue
-        if year.isdigit() and int(year) < 2008:
+        if year.isdigit() and int(year) < 2000:
             continue
         try:
             im = Image.open(io.BytesIO(get(i["thumburl"]))).convert("RGB")
