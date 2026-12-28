@@ -3,16 +3,10 @@ import io, json, os, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw, ImageOps
 
 SPORTS = {
-    "football": "footballer shooting ball stadium match",
-    "basketball": "basketball dunk",
-    "cricket": "cricket batsman shot",
-    "fight": "boxing match ring punch",
-    "golf": "golfer swing tee",
-    "darts": "darts dartboard",
-    "other": "athletics sprint race stadium",
-    "livenow": "stadium floodlights night crowd",
-    "channels": "television camera operator stadium",
-    "today": "stadium sunset pitch",
+    "football": "football stadium match players",
+    "fight": "boxing fight",
+    "other": "marathon runners",
+    "today": "stadium panorama",
 }
 UA = {"User-Agent": "nuvio-covers/1.0 (https://github.com/inf04ZERO4/nuvio-covers)"}
 
@@ -37,7 +31,7 @@ for row, (key, words) in enumerate(SPORTS.items()):
         "gsrsearch": words + " filetype:bitmap filew:>1600",
         "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280,
     })
-    for attempt in range(8):
+    for attempt in range(10):
         res = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
         if "error" not in res:
             break
@@ -70,5 +64,5 @@ for row, (key, words) in enumerate(SPORTS.items()):
         time.sleep(2)
         if n == 7:
             break
-    sheet.save("preview/more.jpg", quality=80)
-    json.dump(found, open("preview/more.json", "w"), indent=1)
+    sheet.save("preview/last.jpg", quality=80)
+    json.dump(found, open("preview/last.json", "w"), indent=1)
