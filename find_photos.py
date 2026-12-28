@@ -34,7 +34,11 @@ for row, (key, words) in enumerate(SPORTS.items()):
         "gsrsearch": words + " filetype:bitmap filew:>1600",
         "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280,
     })
-    res = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
+    for attempt in range(8):
+        res = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
+        if "error" not in res:
+            break
+        time.sleep(15 * (attempt + 1))
     pages = res.get("query", {}).get("pages", {})
     print(key, "results", len(pages), res.get("error"), res.get("warnings"))
     found[key] = []
