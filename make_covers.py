@@ -1,6 +1,6 @@
 """Rebuild folder covers from the current first title in each public catalog."""
 import datetime, io, json, os, urllib.parse, urllib.request
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 HEAVY = "https://afternoon-heavy.pages.dev"
 ACCESS = "https://varad25.github.io/bollywood-ott"
@@ -27,26 +27,68 @@ def fetch(url):
         return r.read()
 
 
-# Bebas Neue, tall streaming-style capitals from Google Fonts
-FONT_URL = "https://github.com/google/fonts/raw/main/ofl/bebasneue/BebasNeue-Regular.ttf"
+# Neon titles: Montserrat from Google Fonts, glowing two-colour letters
+FONT_URL = "https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
 _font = None
+W, H = 1280, 720
+
+# label: (small line, left colour, right colour, small line colour)
+STYLE = {
+    "Trending Movies": ("WHAT INDIA IS WATCHING NOW", (255, 45, 45), (255, 170, 40), (255, 130, 70)),
+    "Trending Shows": ("THE SERIES MAKING NOISE", (40, 210, 255), (130, 110, 255), (90, 200, 255)),
+    "Top 10 Movies": ("INDIA'S MOST WATCHED FILMS", (255, 30, 40), (40, 140, 255), (255, 70, 130)),
+    "Top 10 Shows": ("THE SERIES EVERYONE IS ON", (30, 230, 170), (190, 255, 90), (90, 235, 160)),
+    "New on OTT": ("JUST LANDED ON STREAMING", (255, 140, 0), (255, 40, 110), (255, 180, 60)),
+    "New Movies": ("FRESH RELEASES", (255, 40, 140), (150, 80, 255), (255, 110, 180)),
+    "New Shows": ("FRESH SEASONS & PREMIERES", (0, 220, 200), (60, 140, 255), (70, 225, 210)),
+    "Top Rated Movies": ("THE BEST REVIEWED FILMS", (255, 190, 30), (255, 90, 30), (255, 200, 80)),
+    "Top Rated Shows": ("THE BEST REVIEWED SERIES", (255, 215, 60), (80, 220, 140), (240, 215, 90)),
+    "Feel Good Shows": ("LIGHT AND EASY WATCHING", (255, 110, 160), (255, 190, 60), (255, 160, 130)),
+    "Hot Worldwide": ("BIG HITS FROM EVERYWHERE", (255, 60, 30), (255, 40, 170), (255, 100, 100)),
+    "Sci-Fi": ("FUTURE, SPACE AND BEYOND", (50, 240, 255), (180, 70, 255), (100, 225, 255)),
+    "Popular Right Now": ("KOREAN HITS", (255, 50, 100), (80, 120, 255), (255, 100, 150)),
+    "Recent Releases": ("LATEST FROM KOREA", (40, 230, 200), (90, 130, 255), (80, 220, 220)),
+    "Top Rated All-Time": ("KOREAN CLASSICS AND FAVOURITES", (255, 200, 50), (255, 70, 90), (255, 190, 90)),
+}
 
 
-def title_font(size):
+def fetch_font():
     global _font
     if _font is None:
         _font = fetch(FONT_URL)
-    return ImageFont.truetype(io.BytesIO(_font), size)
+    return _font
+
+
+def title_font(size, weight):
+    f = ImageFont.truetype(io.BytesIO(fetch_font()), size)
+    f.set_variation_by_axes([weight])
+    return f
 
 
 def draw(image, label):
-    im = ImageOps.fit(image.convert("RGB"), (1280, 720))
-    shade = Image.new("L", (1, 720))
-    for y in range(720):
-        shade.putpixel((0, y), int(230 * max(0, (y - 320) / 400)))
-    im.paste((0, 0, 0), (0, 0), shade.resize((1280, 720)))
-    ImageDraw.Draw(im).text((60, 660), label.upper(), font=title_font(120), fill="white", anchor="ls")
-    return im
+    sub, left, right, small = STYLE[label]
+    art = ImageOps.fit(image.convert("RGB"), (W, H))
+    bg = ImageEnhance.Brightness(art).enhance(0.45)
+    text, size = label.upper(), 170
+    while title_font(size, 900).getlength(text) > W - 100:
+        size -= 4
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).text((W / 2, 375), text, font=title_font(size, 900), fill=255, anchor="ms")
+    ramp = Image.linear_gradient("L").rotate(90).resize((W, H))
+    grad = Image.composite(Image.new("RGB", (W, H), right), Image.new("RGB", (W, H), left), ramp)
+    texture = ImageEnhance.Brightness(ImageEnhance.Contrast(art).enhance(1.3)).enhance(1.7)
+    fill = Image.blend(grad, ImageChops.screen(texture, grad), 0.45)
+    for radius, strength in ((28, 0.9), (9, 0.7)):
+        glow = mask.filter(ImageFilter.GaussianBlur(radius))
+        bg.paste(grad, (0, 0), glow.point(lambda v: int(min(255, v * 1.6) * strength)))
+    bg.paste((255, 245, 235), (0, 0), mask.filter(ImageFilter.MaxFilter(5)))
+    bg.paste(fill, (0, 0), mask.filter(ImageFilter.MinFilter(3)))
+    pen, small_font, track = ImageDraw.Draw(bg), title_font(34, 700), 5
+    x = (W - (sum(small_font.getlength(c) + track for c in sub) - track)) / 2
+    for c in sub:
+        pen.text((x, 455), c, font=small_font, fill=small, anchor="ls")
+        x += small_font.getlength(c) + track
+    return bg
 
 
 # file name, label, sort order, minimum votes (same filters as the Nuvio folders)
