@@ -1,7 +1,72 @@
 {
- "football": [],
+ "football": [
+  {
+   "title": "File:USF Dons v. Stanford Cardinals soccer match 2012.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/USF_Dons_v._Stanford_Cardinals_soccer_match_2012.jpg/1280px-USF_Dons_v._Stanford_Cardinals_soccer_match_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:USF_Dons_v._Stanford_Cardinals_soccer_match_2012.jpg",
+   "license": "CC BY 2.0",
+   "author": "San Francisco Foghorn"
+  },
+  {
+   "title": "File:D-Day 80 Soccer and American Football Match (8444254).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/D-Day_80_Soccer_and_American_Football_Match_%288444254%29.jpg/1280px-D-Day_80_Soccer_and_American_Football_Match_%288444254%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D-Day_80_Soccer_and_American_Football_Match_(8444254).jpg",
+   "license": "Public domain",
+   "author": "U.S. Army HQ-101ABN by Sgt. 1st Class <a rel=\"nofollow\" class=\"external text\" href=\"https://www.dvidshub.net/portfolio/1008190\">Joshua Tverberg</a>"
+  },
+  {
+   "title": "File:D-Day 80 Soccer and American Football Match (8444245).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/D-Day_80_Soccer_and_American_Football_Match_%288444245%29.jpg/1280px-D-Day_80_Soccer_and_American_Football_Match_%288444245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D-Day_80_Soccer_and_American_Football_Match_(8444245).jpg",
+   "license": "Public domain",
+   "author": "U.S. Army HQ-101ABN by Sgt. 1st Class <a rel=\"nofollow\" class=\"external text\" href=\"https://www.dvidshub.net/portfolio/1008190\">Joshua Tverberg</a>"
+  }
+ ],
  "american": [],
- "motor": [],
+ "motor": [
+  {
+   "title": "File:2012 SCCA National Championship Runoffs Formula 500 pan.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/2012_SCCA_National_Championship_Runoffs_Formula_500_pan.jpg/1280px-2012_SCCA_National_Championship_Runoffs_Formula_500_pan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2012_SCCA_National_Championship_Runoffs_Formula_500_pan.jpg",
+   "license": "CC BY-SA 3.0",
+   "author": "I, the copyright holder of this work, hereby publish it under the following license:"
+  },
+  {
+   "title": "File:2023-04-23 Motorsport, ABB FIA Formula E World Championship, Berlin E-Prix 2023 1DX 1445 by Stepro.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2023-04-23_Motorsport%2C_ABB_FIA_Formula_E_World_Championship%2C_Berlin_E-Prix_2023_1DX_1445_by_Stepro.jpg/1280px-2023-04-23_Motorsport%2C_ABB_FIA_Formula_E_World_Championship%2C_Berlin_E-Prix_2023_1DX_1445_by_Stepro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2023-04-23_Motorsport,_ABB_FIA_Formula_E_World_Championship,_Berlin_E-Prix_2023_1DX_1445_by_Stepro.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Stepro\" title=\"User:Stepro\">Steffen Pr\u00f6\u00dfdorf</a>"
+  },
+  {
+   "title": "File:Single-seater recovery on flatbed truck \u2013 Masaryk Racing Days 2023.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Single-seater_recovery_on_flatbed_truck_%E2%80%93_Masaryk_Racing_Days_2023.jpg/1280px-Single-seater_recovery_on_flatbed_truck_%E2%80%93_Masaryk_Racing_Days_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Single-seater_recovery_on_flatbed_truck_%E2%80%93_Masaryk_Racing_Days_2023.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Pitstop_007\" title=\"User:Pitstop 007\">Pitstop 007</a>"
+  },
+  {
+   "title": "File:Formel3 racing car 2 amk.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Formel3_racing_car_2_amk.jpg/1280px-Formel3_racing_car_2_amk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Formel3_racing_car_2_amk.jpg",
+   "license": "CC BY-SA 2.5",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:AngMoKio\" title=\"User:AngMoKio\">user:AngMoKio</a>"
+  },
+  {
+   "title": "File:Velocita Racing at Formula Bharat.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Velocita_Racing_at_Formula_Bharat.jpg/1280px-Velocita_Racing_at_Formula_Bharat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Velocita_Racing_at_Formula_Bharat.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Sanjeevengineer&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Sanjeevengineer (page does not exist)\">Sanjeevengineer</a>"
+  },
+  {
+   "title": "File:Elva racing cars Formula Junior (1959) Solitude Revival 2022 1X7A0066.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Elva_racing_cars_Formula_Junior_%281959%29_Solitude_Revival_2022_1X7A0066.jpg/1280px-Elva_racing_cars_Formula_Junior_%281959%29_Solitude_Revival_2022_1X7A0066.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Elva_racing_cars_Formula_Junior_(1959)_Solitude_Revival_2022_1X7A0066.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Alexander-93\" title=\"User:Alexander-93\">Alexander Migl</a>"
+  }
+ ],
  "baseball": [],
  "rugby": [],
  "basketball": [],
