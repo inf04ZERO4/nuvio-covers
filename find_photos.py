@@ -1,5 +1,5 @@
 """Collect freely licensed sports photo candidates from Wikimedia Commons."""
-import io, json, time, urllib.parse, urllib.request
+import io, json, os, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw, ImageOps
 
 SPORTS = {
@@ -58,5 +58,6 @@ for row, (key, words) in enumerate(SPORTS.items()):
         time.sleep(1)
         if n == 5:
             break
+os.makedirs("preview", exist_ok=True)
 sheet.save("preview/candidates.jpg", quality=80)
 json.dump(found, open("preview/candidates.json", "w"), indent=1)
