@@ -18,3 +18,5 @@ Sports tiles are built from Wikimedia Commons photos (cropped, shaded, title add
 - golf.jpg: File:DSC 7011 A golfer in mid-swing tees off on a sunny day while a caddie shaded by a large umbrella watches from the green.jpg by PattayaPatrol, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:DSC_7011_A_golfer_in_mid-swing_tees_off_on_a_sunny_day_while_a_caddie_shaded_by_a_large_umbrella_watches_from_the_green.jpg
 - darts.jpg: File:Darts in a dartboard.jpg by PeterPan23, Public domain, https://commons.wikimedia.org/wiki/File:Darts_in_a_dartboard.jpg
 - other-sports.jpg: File:Large group runners in a park marathon Rotterdam 2015.jpg by Peter van der Sluijs, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Large_group_runners_in_a_park_marathon_Rotterdam_2015.jpg
+
+sports/replay/ tiles and sports/backdrop/ images are cropped from the same photos; replay tiles add a REPLAY sash.
