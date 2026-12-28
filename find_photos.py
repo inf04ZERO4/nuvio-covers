@@ -30,11 +30,13 @@ sheet = Image.new("RGB", (6 * 320, len(SPORTS) * 180), (20, 20, 20))
 found = {}
 for row, (key, words) in enumerate(SPORTS.items()):
     q = urllib.parse.urlencode({
-        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 50, "gsrsort": "relevance",
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 50,
         "gsrsearch": words + " filetype:bitmap filew:>1600",
         "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280,
     })
-    pages = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q)).get("query", {}).get("pages", {})
+    res = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
+    pages = res.get("query", {}).get("pages", {})
+    print(key, "results", len(pages), res.get("error"), res.get("warnings"))
     found[key] = []
     for p in sorted(pages.values(), key=lambda p: p["index"]):
         i = p["imageinfo"][0]
@@ -55,7 +57,7 @@ for row, (key, words) in enumerate(SPORTS.items()):
         sheet.paste(cell, (n * 320, row * 180))
         found[key].append({"title": p["title"], "url": i["thumburl"], "page": i["descriptionurl"], "license": lic,
                            "author": i["extmetadata"].get("Artist", {}).get("value", "")})
-        time.sleep(1)
+        time.sleep(2)
         if n == 5:
             break
 os.makedirs("preview", exist_ok=True)
